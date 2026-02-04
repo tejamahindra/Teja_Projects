@@ -10,6 +10,8 @@ import org.mockito.MockitoAnnotations;
 
 import java.lang.reflect.Field;
 
+import org.mindrot.jbcrypt.BCrypt;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
@@ -33,7 +35,8 @@ class AuthenticationServiceTest {
 
     @Test
     void testLogin_Success() {
-        User mockUser = new User("Alice", "alice@test.com", "password", "SEEKER");
+        String hashedPassword = BCrypt.hashpw("password", BCrypt.gensalt());
+        User mockUser = new User("Alice", "alice@test.com", hashedPassword, "SEEKER");
         when(userDAO.getUserByEmail("alice@test.com")).thenReturn(mockUser);
 
         User result = authService.login("alice@test.com", "password");
@@ -44,7 +47,8 @@ class AuthenticationServiceTest {
 
     @Test
     void testLogin_Failure_WrongPassword() {
-        User mockUser = new User("Alice", "alice@test.com", "password", "SEEKER");
+        String hashedPassword = BCrypt.hashpw("password", BCrypt.gensalt());
+        User mockUser = new User("Alice", "alice@test.com", hashedPassword, "SEEKER");
         when(userDAO.getUserByEmail("alice@test.com")).thenReturn(mockUser);
 
         User result = authService.login("alice@test.com", "wrongpass");

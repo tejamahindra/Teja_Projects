@@ -19,7 +19,7 @@ RevHire is a straightforward, console-based job portal application designed to c
 1.  Ensure you have MySQL installed and running.
 2.  Create a database named `revhire1`:
     ```sql
-    CREATE DATABASE revhire;
+    CREATE DATABASE revhire1;
     ```
 
 3.  Update the database credentials in `src/main/java/org/example/dao/DBConnection.java`:
